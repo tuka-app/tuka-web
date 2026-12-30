@@ -5,8 +5,10 @@
 * { box-sizing: border-box; }
 body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); }
 header, main, footer { max-width: 42rem; margin: 0 auto; padding: 1rem 1.25rem; }
-header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--line); }
-.brand { font-weight: 700; font-size: 1.3rem; color: var(--brand); text-decoration: none; }
+header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); }
+.brand { font-weight: 700; font-size: 1.3rem; color: var(--brand); text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; }
+.brand img { display: block; }
+.mascot { display: block; margin: 2rem 0 0; }
 a { color: var(--brand); }
 h1 { font-size: 1.8rem; line-height: 1.25; margin: 1.5rem 0 1rem; }
 h2 { font-size: 1.2rem; margin: 2rem 0 .5rem; }
