@@ -1,0 +1,74 @@
+/* The site's fonts and colours. Sofia Sans is served from this site; each
+   weight comes in a Latin and a Cyrillic file, and a browser fetches only
+   the files its page's letters need. */
+@font-face { font-family: 'Sofia Sans'; font-weight: 400; font-display: swap; src: url(/fonts/sofia-sans-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2013, U+2014, U+2018-201E, U+2192; }
+@font-face { font-family: 'Sofia Sans'; font-weight: 400; font-display: swap; src: url(/fonts/sofia-sans-cyrillic-400-normal.woff2) format('woff2'); unicode-range: U+0400-045F, U+0490, U+0491; }
+@font-face { font-family: 'Sofia Sans'; font-weight: 600; font-display: swap; src: url(/fonts/sofia-sans-latin-600-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2013, U+2014, U+2018-201E, U+2192; }
+@font-face { font-family: 'Sofia Sans'; font-weight: 600; font-display: swap; src: url(/fonts/sofia-sans-cyrillic-600-normal.woff2) format('woff2'); unicode-range: U+0400-045F, U+0490, U+0491; }
+@font-face { font-family: 'Sofia Sans'; font-weight: 700; font-display: swap; src: url(/fonts/sofia-sans-latin-700-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2013, U+2014, U+2018-201E, U+2192; }
+@font-face { font-family: 'Sofia Sans'; font-weight: 700; font-display: swap; src: url(/fonts/sofia-sans-cyrillic-700-normal.woff2) format('woff2'); unicode-range: U+0400-045F, U+0490, U+0491; }
+@font-face { font-family: 'Sofia Sans'; font-weight: 800; font-display: swap; src: url(/fonts/sofia-sans-latin-800-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2013, U+2014, U+2018-201E, U+2192; }
+@font-face { font-family: 'Sofia Sans'; font-weight: 800; font-display: swap; src: url(/fonts/sofia-sans-cyrillic-800-normal.woff2) format('woff2'); unicode-range: U+0400-045F, U+0490, U+0491; }
+@font-face { font-family: 'Sofia Sans'; font-weight: 900; font-display: swap; src: url(/fonts/sofia-sans-latin-900-normal.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2013, U+2014, U+2018-201E, U+2192; }
+@font-face { font-family: 'Sofia Sans'; font-weight: 900; font-display: swap; src: url(/fonts/sofia-sans-cyrillic-900-normal.woff2) format('woff2'); unicode-range: U+0400-045F, U+0490, U+0491; }
+
+:root {
+  /* The icon's teal, and its coral for "Тука!". */
+  --teal: #0f4c4a;
+  --teal-deep: #0a3635;
+  --on-teal-soft: #d3e6df;
+  --coral: #c43e1a;
+  --coral-dark: #b53a17;
+  --focus: #e4572e;
+  --page: 1120px;
+
+  --bg: #eef6f0;
+  --text: #17322f;
+  --muted: #52645f;
+  --brand: var(--teal);
+  --link: var(--teal);
+  --link-hover: var(--coral-dark);
+  --line: #b9cec2;
+  color-scheme: light dark;
+}
+
+/* The privacy and 404 pages keep a readable dark look. */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light-only) {
+    --bg: #0c1f1e;
+    --text: #e2eeea;
+    --muted: #a8bdb6;
+    --brand: #8fd3c8;
+    --link: #8fd3c8;
+    --link-hover: #f4a68e;
+    --line: #2b4a46;
+  }
+}
+:root.light-only {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: 'Sofia Sans', system-ui, sans-serif;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  overflow-x: hidden;
+}
+a {
+  color: var(--link);
+}
+a:hover {
+  color: var(--link-hover);
+}
+a:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 6px;
+}

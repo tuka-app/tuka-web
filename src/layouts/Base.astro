@@ -1,0 +1,163 @@
+---
+// Every page: the head (title, description, canonical, hreflang, Open
+// Graph), the header with the language switch, and the footer. No scripts,
+// no cookies, nothing from other domains.
+import '../styles/global.css';
+import { site } from '../config';
+import type { Texts } from '../i18n/texts';
+
+interface Props {
+  t: Texts;
+  title: string;
+  description?: string;
+  /** This page's address, and its translation's; none for the 404 page. */
+  path?: string;
+  otherPath: string;
+  /** The landing page is light only; the others follow the phone. */
+  lightOnly?: boolean;
+  /** The bar's Questions link, on the landing page. */
+  questions?: boolean;
+}
+
+const { t, title, description, path, otherPath, lightOnly = false, questions = false } = Astro.props;
+const bgPath = path === undefined ? undefined : t.lang === 'bg' ? path : otherPath;
+const enPath = path === undefined ? undefined : t.lang === 'en' ? path : otherPath;
+const url = (p: string) => new URL(p, site.url).href;
+---
+
+<!doctype html>
+<html lang={t.lang} class={lightOnly ? 'light-only' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0F4C4A" />
+    {
+      path !== undefined && bgPath && enPath ? (
+        <>
+          <link rel="canonical" href={url(path)} />
+          <link rel="alternate" hreflang="bg" href={url(bgPath)} />
+          <link rel="alternate" hreflang="en" href={url(enPath)} />
+          <link rel="alternate" hreflang="x-default" href={url(bgPath)} />
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content={t.name} />
+          <meta property="og:title" content={title} />
+          {description && <meta property="og:description" content={description} />}
+          <meta property="og:url" content={url(path)} />
+          <meta property="og:locale" content={t.locale} />
+          <meta property="og:image" content={url(t.ogImage)} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta name="twitter:card" content="summary_large_image" />
+        </>
+      ) : (
+        <meta name="robots" content="noindex" />
+      )
+    }
+    <slot name="head" />
+  </head>
+  <body>
+    <header class="bar">
+      <a class="brand" href={t.home}>
+        <img src="/icon.svg" alt="" width="48" height="48" />
+        <span>{t.name}</span>
+      </a>
+      <nav>
+        {questions && <a class="wide-only" href="#faq">{t.questionsLink}</a>}
+        <a href={otherPath} lang={t.other.lang} hreflang={t.other.lang}>{t.other.label}</a>
+      </nav>
+    </header>
+    <slot />
+    <footer class="foot">
+      <div class="wrap">
+        <div class="links">
+          <a href={t.privacy}>{t.footer.privacy}</a>
+          <a href="mailto:contact@tuka.app">contact@tuka.app</a>
+        </div>
+        <p>{t.footer.data}</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .bar {
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    text-decoration: none;
+    color: var(--brand);
+  }
+  .brand img {
+    width: 48px;
+    height: 48px;
+    border-radius: 11px;
+  }
+  .brand span {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  nav {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+    font-weight: 600;
+  }
+  nav a {
+    text-decoration: none;
+    padding: 12px 0;
+  }
+  @media (max-width: 760px) {
+    .wide-only {
+      display: none;
+    }
+  }
+  .foot {
+    position: relative;
+    margin-top: -1px;
+    background: var(--teal-deep);
+    color: var(--on-teal-soft);
+    font-size: 17px;
+  }
+  .foot .wrap {
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 36px 24px 44px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+    justify-content: space-between;
+  }
+  .foot .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+  }
+  .foot a {
+    color: #ffffff;
+    padding: 8px 0;
+  }
+  .foot a:hover {
+    color: var(--on-teal-soft);
+  }
+  .foot p {
+    margin: 0;
+    max-width: 34em;
+    padding: 8px 0;
+  }
+</style>

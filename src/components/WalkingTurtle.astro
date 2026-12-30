@@ -1,0 +1,116 @@
+---
+// The turtle walking along the track under the hero. With reduced motion it
+// stands still beside the phone. Pure CSS: no script.
+---
+
+<div class="track" aria-hidden="true">
+  <div class="rail"></div>
+  <div class="sleepers"></div>
+  <div class="walker mv">
+    <svg viewBox="4 22 88 62">
+      <g class="mv leg-a"><rect x="19" y="62" width="17" height="21" rx="8" fill="#7CC894"></rect></g>
+      <g class="mv leg-b"><rect x="51" y="62" width="17" height="21" rx="8" fill="#7CC894"></rect></g>
+      <g class="mv bob">
+        <path d="M16 69L9 73" stroke="#7CC894" stroke-width="6" stroke-linecap="round"></path>
+        <g class="mv nod">
+          <path d="M60 67C70 67 72 62 72 50" fill="none" stroke="#7CC894" stroke-width="15" stroke-linecap="round"></path>
+        </g>
+        <path d="M12 68C12 40 26 25 43 25S74 41 74 68Z" fill="#E4572E"></path>
+        <path
+          d="M33 39H49L56 51L49 62H33L26 51ZM33 39L29 30M49 39L54 30M26 51L15 53M56 51L70 52"
+          fill="none"
+          stroke="#B53A17"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <rect x="9" y="63" width="68" height="9" rx="4.5" fill="#B53A17"></rect>
+        <g class="mv nod">
+          <ellipse cx="72" cy="46" rx="18" ry="17" fill="#7CC894"></ellipse>
+          <ellipse cx="64" cy="52" rx="3" ry="2" fill="#F2A98F"></ellipse>
+          <ellipse cx="69" cy="44" rx="3.4" ry="4.2" fill="#14213D"></ellipse>
+          <ellipse cx="81" cy="44" rx="3.2" ry="4.2" fill="#14213D"></ellipse>
+          <circle cx="70.2" cy="42.3" r="1.3" fill="#FFF3E3"></circle>
+          <circle cx="82.1" cy="42.3" r="1.2" fill="#FFF3E3"></circle>
+          <path d="M70.5 52Q75.5 57 80.5 52" fill="none" stroke="#14213D" stroke-width="2.5" stroke-linecap="round"></path>
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<style>
+  .track {
+    position: relative;
+    height: 148px;
+    overflow: hidden;
+    background: linear-gradient(var(--teal) 0 0) 0 100% / 100% 44px no-repeat;
+  }
+  .rail {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 44px;
+    height: 5px;
+    background: #52706b;
+  }
+  .sleepers {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 30px;
+    height: 8px;
+    background: repeating-linear-gradient(90deg, #5e8882 0 22px, transparent 22px 46px);
+  }
+  .walker {
+    position: absolute;
+    left: 58%;
+    bottom: 47px;
+    width: 150px;
+    animation: cross 46s linear infinite;
+  }
+  svg {
+    display: block;
+    width: 150px;
+    overflow: visible;
+  }
+  .leg-a {
+    transform-origin: 27px 66px;
+    animation: legA 1.6s ease-in-out infinite;
+  }
+  .leg-b {
+    transform-origin: 59px 66px;
+    animation: legB 1.6s ease-in-out infinite;
+  }
+  .bob {
+    animation: bob 1.6s ease-in-out infinite;
+  }
+  .nod {
+    transform-origin: 66px 64px;
+    animation: nod 1.6s ease-in-out infinite;
+  }
+  @keyframes cross {
+    from { transform: translateX(-72vw); }
+    to { transform: translateX(52vw); }
+  }
+  @keyframes legA {
+    0%, 100% { transform: rotate(20deg); }
+    50% { transform: rotate(-20deg); }
+  }
+  @keyframes legB {
+    0%, 100% { transform: rotate(-20deg); }
+    50% { transform: rotate(20deg); }
+  }
+  @keyframes bob {
+    0%, 50%, 100% { transform: translateY(0); }
+    25%, 75% { transform: translateY(-1.6px); }
+  }
+  @keyframes nod {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(3deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mv {
+      animation: none !important;
+    }
+  }
+</style>
