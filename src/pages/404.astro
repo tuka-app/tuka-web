@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import Prose from '../components/Prose.astro';
+import { bg as t } from '../i18n/bg';
+import { en } from '../i18n/en';
+---
+
+<Base t={t} title={t.notFound.title} otherPath={t.other.home}>
+  <Prose>
+    <h1>{t.notFound.heading}</h1>
+    <p lang="en">{en.notFound.heading}</p>
+    <p><a href={t.home}>{t.notFound.back}</a> · <a href={en.home} lang="en">{en.notFound.back}</a></p>
+  </Prose>
+</Base>

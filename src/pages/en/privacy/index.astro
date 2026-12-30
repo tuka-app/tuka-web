@@ -1,0 +1,11 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Prose from '../../../components/Prose.astro';
+import { en as t } from '../../../i18n/en';
+// The policy in force, word for word: change it only with the app (README).
+import policy from '../../../content/privacy-en.html?raw';
+---
+
+<Base t={t} title={t.privacyTitle} description={t.privacyDescription} path={t.privacy} otherPath={t.other.privacy}>
+  <Prose html={policy} />
+</Base>
