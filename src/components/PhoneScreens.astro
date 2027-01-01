@@ -133,8 +133,8 @@ const legColours = ['#1E9461', '#E8740C', '#2E78C7'];
 </div>
 
 <style>
-  /* Four screens: one column on phones, two by two wider, so none is
-     left alone on a row. */
+  /* Four screens: one column on phones, two by two on tablets, all four in
+     one row on wider screens. */
   .screens {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -143,6 +143,17 @@ const legColours = ['#1E9461', '#E8740C', '#2E78C7'];
   @media (min-width: 700px) {
     .screens {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  /* At the page's full width each gets about 250 px: the screens are
+     drawn at their usual size and scaled down, so nothing spills or wraps. */
+  @media (min-width: 1120px) {
+    .screens {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 56px 24px;
+    }
+    .phone {
+      zoom: 0.85;
     }
   }
   article {
@@ -211,6 +222,7 @@ const legColours = ['#1E9461', '#E8740C', '#2E78C7'];
     font-size: 17px;
   }
   .status {
+    white-space: nowrap;
     font-size: 14px;
     color: #1f6b43;
   }
