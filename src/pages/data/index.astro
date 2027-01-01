@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import Prose from '../../components/Prose.astro';
+import { bg as t } from '../../i18n/bg';
+// Where the app's data comes from. Keep the ЦГМ credit and the licence link:
+// CC BY 4.0 requires them. BDZ publishes no licence, so none is stated.
+import page from '../../content/data-bg.html?raw';
+---
+
+<Base t={t} title={t.dataTitle} description={t.dataDescription} path={t.data} otherPath={t.other.data}>
+  <Prose html={page} />
+</Base>

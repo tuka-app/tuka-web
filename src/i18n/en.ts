@@ -6,7 +6,8 @@ export const en: Texts = {
   locale: 'en_GB',
   home: '/en/',
   privacy: '/en/privacy/',
-  other: { label: 'Български', lang: 'bg', home: '/', privacy: '/privacy/' },
+  data: '/en/data/',
+  other: { label: 'Български', lang: 'bg', home: '/', privacy: '/privacy/', data: '/data/' },
   name: 'Tuka',
   title: 'Tuka – Bulgarian trains, live',
   description:
@@ -37,7 +38,7 @@ export const en: Texts = {
     to: 'To',
   },
   features: {
-    title: 'The whole trip, no guessing',
+    title: 'From A to B, always in the know',
     board: {
       title: 'A board for every station',
       text: 'Which train leaves, where it’s going and how late it is. Save the stations and stops you travel from.',
@@ -69,6 +70,30 @@ export const en: Texts = {
       text: 'Buses, trolleybuses and trams on the map. Tap a stop to see what’s on its way.',
       label: 'Map of Sofia with buses, trolleybuses and trams',
     },
+    stops: {
+      title: 'Your stops',
+      text: 'Save the stops you use and see when the next buses, trolleybuses and trams arrive. Live.',
+      heading: 'Saved',
+      saved: [
+        {
+          name: 'bul. Cherni Vrah',
+          detail: 'Stop 2763 · to zh.k. Mladost-1, Zooparka',
+          rows: [
+            { line: '83', colour: '#BE1E2D', to: 'to Zooparka', minutes: '3 min' },
+            { line: '73', colour: '#27AAE1', to: 'to zh.k. Mladost-1', minutes: '9 min' },
+            { line: '73', colour: '#27AAE1', to: 'to zh.k. Mladost-1', minutes: '26 min' },
+          ],
+        },
+        {
+          name: 'pl. Makedonia',
+          detail: 'Stop 1282 · to kv. Manastirski Livadi - Zapad, zh.k. Ivan Vazov',
+          rows: [
+            { line: '7', colour: '#F7941D', to: 'to kv. Manastirski Livadi - Zapad', minutes: '2 min' },
+            { line: '6', colour: '#F7941D', to: 'to zh.k. Ivan Vazov', minutes: '5 min' },
+          ],
+        },
+      ],
+    },
     note: 'The screens are illustrations with sample data.',
   },
   points: [
@@ -96,7 +121,7 @@ export const en: Texts = {
       },
       {
         q: 'Will there be other cities?',
-        a: 'We’re starting with trains across the country and Sofia’s public transport. We’d like to add more cities.',
+        a: 'Version 1 covers trains and Sofia’s public transport. Over time we’ll add more cities and more ways to travel.',
       },
     ],
   },
@@ -107,9 +132,11 @@ export const en: Texts = {
   turtleAlt: 'The Tuka turtle',
   footer: {
     privacy: 'Privacy',
-    data: 'Data: BDZ via the National Access Point; Sofia Urban Mobility Centre / Sofia Municipality, CC BY 4.0.',
+    data: 'Data',
   },
   privacyTitle: 'Privacy policy – Tuka',
   privacyDescription: 'What data the Tuka app uses, where it goes and what you can do about it.',
+  dataTitle: 'Data – Tuka',
+  dataDescription: 'Where the data in the Tuka app comes from.',
   notFound: { title: 'Page not found – Tuka', heading: 'Page not found', back: 'Home' },
 };
