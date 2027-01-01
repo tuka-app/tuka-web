@@ -75,9 +75,9 @@ const url = (p: string) => new URL(p, site.url).href;
       <div class="wrap">
         <div class="links">
           <a href={t.privacy}>{t.footer.privacy}</a>
+          <a href={t.data}>{t.footer.data}</a>
           <a href="mailto:contact@tuka.app">contact@tuka.app</a>
         </div>
-        <p>{t.footer.data}</p>
       </div>
     </footer>
   </body>
@@ -154,10 +154,5 @@ const url = (p: string) => new URL(p, site.url).href;
   }
   .foot a:hover {
     color: var(--on-teal-soft);
-  }
-  .foot p {
-    margin: 0;
-    max-width: 34em;
-    padding: 8px 0;
   }
 </style>

@@ -7,8 +7,9 @@ export interface Texts {
   /** This language's addresses. */
   home: string;
   privacy: string;
+  data: string;
   /** The other language: the switch's label and its addresses. */
-  other: { label: string; lang: 'bg' | 'en'; home: string; privacy: string };
+  other: { label: string; lang: 'bg' | 'en'; home: string; privacy: string; data: string };
   name: string;
   title: string;
   description: string;
@@ -47,6 +48,13 @@ export interface Texts {
       end: string;
     };
     city: { title: string; text: string; label: string };
+    stops: {
+      title: string;
+      text: string;
+      /** The app's "Запазени" list, with real stops and lines. */
+      heading: string;
+      saved: { name: string; detail: string; rows: { line: string; colour: string; to: string; minutes: string }[] }[];
+    };
     note: string;
   };
   points: { title: string; text: string }[];
@@ -56,6 +64,8 @@ export interface Texts {
   footer: { privacy: string; data: string };
   privacyTitle: string;
   privacyDescription: string;
+  dataTitle: string;
+  dataDescription: string;
   notFound: { title: string; heading: string; back: string };
 }
 

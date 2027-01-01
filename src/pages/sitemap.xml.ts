@@ -1,7 +1,7 @@
-// The four pages, for search engines.
+// The pages, for search engines.
 import { site } from '../config';
 
-const pages = ['/', '/en/', '/privacy/', '/en/privacy/'];
+const pages = ['/', '/en/', '/privacy/', '/en/privacy/', '/data/', '/en/data/'];
 
 export function GET() {
   const urls = pages.map((p) => `  <url><loc>${new URL(p, site.url).href}</loc></url>`).join('\n');
