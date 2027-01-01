@@ -130,6 +130,15 @@ export const en: Texts = {
     text: 'When the train leaves, where it’s going and how late it is. No walking around the station looking for someone to ask.',
   },
   turtleAlt: 'The Tuka turtle',
+  statistics: {
+    label: 'Statistics',
+    question: 'May we count visits?',
+    note: 'No cookies, no ads.',
+    privacy: 'Privacy',
+    no: 'No',
+    yes: 'Yes',
+    footer: 'Statistics',
+  },
   footer: {
     privacy: 'Privacy',
     data: 'Data',

@@ -1,6 +1,6 @@
 # tuka.app
 
-The website for Tuka: a landing page, the privacy policy and where the app's data comes from, in Bulgarian (`/`, `/privacy/`, `/data/`) and English (`/en/`, `/en/privacy/`, `/en/data/`). Built with [Astro](https://astro.build) into static pages: no JavaScript in the browser, no cookies, no analytics, nothing loaded from other domains.
+The website for Tuka: a landing page, the privacy policy and where the app's data comes from, in Bulgarian (`/`, `/privacy/`, `/data/`) and English (`/en/`, `/en/privacy/`, `/en/data/`). Built with [Astro](https://astro.build) into static pages: no cookies and nothing loaded from other domains. The one script asks whether visits may be counted, and loads PostHog only after "Да" (see Statistics).
 
 ## Running and building
 
@@ -23,7 +23,19 @@ npm run preview   # serves dist/ as it will be published
 | `src/content/privacy-*.html` | The privacy policy in force, word for word |
 | `src/content/data-*.html` | Where the app's data comes from. Keep ЦГМ's credit and the CC BY 4.0 link (the licence requires them); state no licence for BDZ's data, which publishes none |
 | `src/layouts/Base.astro`, `src/styles/global.css` | Head (canonical, `hreflang`, Open Graph), header, footer, fonts and colours |
+| `src/components/StatisticsStrip.astro`, `src/scripts/statistics.ts` | The question about counting visits, and the gate in front of PostHog |
 | `public/` | Copied as they are: `CNAME`, `.nojekyll`, `icon.svg`, `apple-touch-icon.png`, `turtle.svg`, the link previews (`og-*.png`), `robots.txt`, the fonts, and later `.well-known/` |
+
+## Statistics
+
+Visits are counted with PostHog, only for people who agree (brief: `docs/website-analytics.md` in tuka-app/tuka, private).
+
+- A strip at the bottom of `/` and `/en/` asks "Може ли да броим посещенията?". Until "Да", PostHog's code isn't downloaded and nothing is sent. "Не" is final: nobody is asked again. Global Privacy Control or Do Not Track count as "Не", and the strip doesn't show.
+- The answer is the one thing kept in the browser: `localStorage` key `tuka-statistics`, `yes` or `no`. A "Статистика" / "Statistics" button in every page's footer reopens the strip; "Не" after "Да" reloads the page, so PostHog is gone at once.
+- After "Да", `posthog-js` (pinned, the slim build without external scripts, bundled here) runs in cookieless mode: no cookies, no identifier, no person profiles, nothing from PostHog's CDN; events go to `eu.i.posthog.com`. PostHog's cookieless mode ignores its own opt-in and opt-out, so `statistics.ts` is the gate: no answer, no import and no `init`. Never call `identify()`.
+- Events: `$pageview` on every page, and `store_clicked` (`store`: google_play or app_store; `place`: top or bottom) once the store buttons show. For links we post ourselves, add `?utm_source=…`; never a name or an email.
+- The token is `PUBLIC_POSTHOG_TOKEN`, a repository variable (Settings > Secrets and variables > Actions > Variables) passed to the build in `deploy.yml`, project "Tuka Website" (cookieless tracking on in its settings, or PostHog drops the events). It is public by design. **Without it there is no strip, no footer button and no script**: the normal state for `npm run dev` and for a copy of this repository. The build warns when it is empty. To try it locally, `PUBLIC_POSTHOG_TOKEN=… npm run dev` with "Tuka Dev"'s token.
+- The privacy policy's "Уебсайтът tuka.app" section describes this; change both together.
 
 ## Publishing
 

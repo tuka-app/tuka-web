@@ -62,6 +62,8 @@ export interface Texts {
   ask: { title: string; text: string };
   turtleAlt: string;
   footer: { privacy: string; data: string };
+  /** The question about counting visits, and the footer's button that reopens it. */
+  statistics: { label: string; question: string; note: string; privacy: string; no: string; yes: string; footer: string };
   privacyTitle: string;
   privacyDescription: string;
   dataTitle: string;

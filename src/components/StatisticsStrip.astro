@@ -1,0 +1,97 @@
+---
+// The question about counting visits (src/scripts/statistics.ts). Hidden
+// until the script shows it: on the landing page when nobody has answered
+// yet, elsewhere only from the footer's button. Left out entirely without
+// a token, so a copy of this repository counts nothing.
+import type { Texts } from '../i18n/texts';
+
+interface Props {
+  t: Texts;
+  token: string;
+  /** Ask at once when nobody has answered: the landing page only. */
+  ask: boolean;
+}
+
+const { t, token, ask } = Astro.props;
+const s = t.statistics;
+---
+
+<section class="strip" role="region" aria-label={s.label} data-statistics-strip data-token={token} data-ask={String(ask)} hidden>
+  <p>
+    {s.question} {s.note} <a href={t.privacy}>{s.privacy}</a>
+  </p>
+  <div class="answers">
+    <button type="button" data-answer="no" aria-pressed="false">{s.no}</button>
+    <button type="button" data-answer="yes" aria-pressed="false">{s.yes}</button>
+  </div>
+</section>
+
+<script>
+  import '../scripts/statistics';
+</script>
+
+<style>
+  .strip {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 10;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 14px 16px 14px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 20px;
+    background: var(--teal-deep);
+    color: #ffffff;
+    /* Reads apart from the page's own teal sections too. */
+    border: 2px solid rgb(255 255 255 / 0.45);
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgb(0 0 0 / 0.22);
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  .strip[hidden] {
+    display: none;
+  }
+  p {
+    flex: 1 1 260px;
+    margin: 0;
+  }
+  a {
+    color: #ffffff;
+  }
+  a:hover {
+    color: var(--on-teal-soft);
+  }
+  .answers {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+  }
+  /* The same size and look for both answers. */
+  button {
+    min-width: 88px;
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 2px solid #ffffff;
+    border-radius: 999px;
+    background: transparent;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  button:hover,
+  button[aria-pressed='true'] {
+    background: #ffffff;
+    color: var(--teal-deep);
+  }
+  button:focus-visible,
+  a:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+</style>
