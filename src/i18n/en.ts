@@ -40,7 +40,7 @@ export const en: Texts = {
     title: 'The whole trip, no guessing',
     board: {
       title: 'A board for every station',
-      text: 'Which train leaves, where it’s going and how late it is. Save the stations you travel from.',
+      text: 'Which train leaves, where it’s going and how late it is. Save the stations and stops you travel from.',
       station: 'Plovdiv',
       live: 'Live',
       rows: [
