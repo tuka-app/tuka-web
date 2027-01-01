@@ -22,12 +22,12 @@ const m = t.map;
       <p class="lead">{t.hero.lead}</p>
       {
         stores ? (
-          <div class="stores">
-            <a class="button" href={stores.googlePlay}>{t.stores.googlePlay}</a>
-            <a class="button" href={stores.appStore}>{t.stores.appStore}</a>
+          <div class="stores" data-statistics-after>
+            <a class="button" href={stores.googlePlay} data-store="google_play" data-place="top">{t.stores.googlePlay}</a>
+            <a class="button" href={stores.appStore} data-store="app_store" data-place="top">{t.stores.appStore}</a>
           </div>
         ) : (
-          <p class="button">{t.soon}</p>
+          <p class="button" data-statistics-after>{t.soon}</p>
         )
       }
     </div>
@@ -122,8 +122,8 @@ const m = t.map;
         {
           stores ? (
             <div class="stores">
-              <a class="button light" href={stores.googlePlay}>{t.stores.googlePlayShort}</a>
-              <a class="button light" href={stores.appStore}>{t.stores.appStoreShort}</a>
+              <a class="button light" href={stores.googlePlay} data-store="google_play" data-place="bottom">{t.stores.googlePlayShort}</a>
+              <a class="button light" href={stores.appStore} data-store="app_store" data-place="bottom">{t.stores.appStoreShort}</a>
             </div>
           ) : (
             <p class="soon">{t.soon}</p>

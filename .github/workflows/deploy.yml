@@ -24,6 +24,9 @@ jobs:
       - uses: withastro/action@v6
         with:
           node-version: 24
+        env:
+          # A repository variable, not a secret: it ends up in the pages.
+          PUBLIC_POSTHOG_TOKEN: ${{ vars.PUBLIC_POSTHOG_TOKEN }}
 
   deploy:
     needs: build

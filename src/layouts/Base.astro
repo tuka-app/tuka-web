@@ -1,8 +1,11 @@
 ---
 // Every page: the head (title, description, canonical, hreflang, Open
-// Graph), the header with the language switch, and the footer. No scripts,
-// no cookies, nothing from other domains.
+// Graph), the header with the language switch, and the footer. No cookies
+// and nothing from other domains. The one script asks whether visits may be
+// counted, and only after "yes" loads PostHog (StatisticsStrip); without
+// PUBLIC_POSTHOG_TOKEN there is no script at all.
 import '../styles/global.css';
+import StatisticsStrip from '../components/StatisticsStrip.astro';
 import { site } from '../config';
 import type { Texts } from '../i18n/texts';
 
@@ -17,9 +20,12 @@ interface Props {
   lightOnly?: boolean;
   /** The bar's Questions link, on the landing page. */
   questions?: boolean;
+  /** Ask about counting visits as the page opens: the landing page only. */
+  askStatistics?: boolean;
 }
 
-const { t, title, description, path, otherPath, lightOnly = false, questions = false } = Astro.props;
+const { t, title, description, path, otherPath, lightOnly = false, questions = false, askStatistics = false } = Astro.props;
+const statisticsToken = import.meta.env.PUBLIC_POSTHOG_TOKEN ?? '';
 const bgPath = path === undefined ? undefined : t.lang === 'bg' ? path : otherPath;
 const enPath = path === undefined ? undefined : t.lang === 'en' ? path : otherPath;
 const url = (p: string) => new URL(p, site.url).href;
@@ -77,9 +83,11 @@ const url = (p: string) => new URL(p, site.url).href;
           <a href={t.privacy}>{t.footer.privacy}</a>
           <a href={t.data}>{t.footer.data}</a>
           <a href="mailto:contact@tuka.app">contact@tuka.app</a>
+          {statisticsToken && <button type="button" class="stats" data-statistics-open hidden>{t.statistics.footer}</button>}
         </div>
       </div>
     </footer>
+    {statisticsToken && <StatisticsStrip t={t} token={statisticsToken} ask={askStatistics} />}
   </body>
 </html>
 
@@ -152,7 +160,21 @@ const url = (p: string) => new URL(p, site.url).href;
     color: #ffffff;
     padding: 8px 0;
   }
-  .foot a:hover {
+  .foot a:hover,
+  .foot .stats:hover {
     color: var(--on-teal-soft);
+  }
+  /* Reads as one of the footer's links. */
+  .foot .stats {
+    padding: 8px 0;
+    border: 0;
+    background: none;
+    color: #ffffff;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .foot .stats[hidden] {
+    display: none;
   }
 </style>
