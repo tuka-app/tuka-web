@@ -1,5 +1,5 @@
 // Visit counting, only for people who agree (docs/website-analytics.md in
-// tuka-app/tuka). Until the answer is "yes", PostHog's code isn't even
+// tuka-app/tuka-app). Until the answer is "yes", PostHog's code isn't even
 // downloaded and nothing is sent. After "yes", PostHog runs cookieless: no
 // cookies and no identifier in the browser. The one thing kept is the
 // answer, under `tuka-statistics`.

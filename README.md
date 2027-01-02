@@ -28,7 +28,7 @@ npm run preview   # serves dist/ as it will be published
 
 ## Statistics
 
-Visits are counted with PostHog, only for people who agree (brief: `docs/website-analytics.md` in tuka-app/tuka, private).
+Visits are counted with PostHog, only for people who agree (brief: `docs/website-analytics.md` in tuka-app/tuka-app, private).
 
 - A strip at the bottom of `/` and `/en/` asks "Може ли да броим посещенията?". Until "Да", PostHog's code isn't downloaded and nothing is sent. "Не" is final: nobody is asked again. Global Privacy Control or Do Not Track count as "Не", and the strip doesn't show.
 - The answer is the one thing kept in the browser: `localStorage` key `tuka-statistics`, `yes` or `no`. A "Статистика" / "Statistics" button in every page's footer reopens the strip; "Не" after "Да" reloads the page, so PostHog is gone at once.
@@ -53,7 +53,7 @@ The custom domain is in `public/CNAME`. DNS is at Namecheap, beside the Proton M
 
 ## Changing it
 
-- The privacy policy here is the one in force, and the app opens `/privacy/` and `/en/privacy/`: keep those addresses. Keep the Bulgarian and English pages saying the same thing, change "в сила от" / "Effective" when the content changes, and keep it in step with what the app sends (`docs/analytics.md` in tuka-app/tuka). If the app starts collecting something new, it asks again (`TelemetryConsent.currentVersion`).
+- The privacy policy here is the one in force, and the app opens `/privacy/` and `/en/privacy/`: keep those addresses. Keep the Bulgarian and English pages saying the same thing, change "в сила от" / "Effective" when the content changes, and keep it in step with what the app sends (`docs/analytics.md` in tuka-app/tuka-app). If the app starts collecting something new, it asks again (`TelemetryConsent.currentVersion`).
 - Never put anything here that isn't meant to be public: the repository is public.
 - Colours: the icon's teal (`#0F4C4A`), with its coral for "Тука!" (`#C43E1A`), on a pale mint. The app itself stays green. The landing page is light only; the privacy, data and 404 pages follow the device's light or dark setting.
 - Font: Sofia Sans (SIL Open Font License, `public/fonts/OFL.txt`), served from this site, weights 400 to 900, Latin and Cyrillic. With `lang="bg"` it draws the Bulgarian letterforms.
